@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be My Valentine?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, #ffd6e7, #fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }.scene { text-align: center; max-width: 420px; padding: 20px; position: relative; }
+
+.cats { font-size: 80px; display: flex; justify-content: space-between; margin-bottom: 10px; position: relative; height: 120px; }
+
+.delivery { position: absolute; left: -90px; animation: walk 2.5s forwards ease-in-out; }
+
+@keyframes walk { to { left: 140px; } }
+
+.paw { position: absolute; font-size: 20px; opacity: 0; animation: pawFade 1.8s forwards; }
+
+@keyframes pawFade { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+.doorbell { margin: 20px 0; padding: 12px 20px; font-size: 18px; border-radius: 999px; border: none; background: #ff5fa2; color: white; cursor: pointer; }
+
+.note { display: none; background: white; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); animation: pop 0.4s ease-out; }
+
+@keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.choices button { margin: 8px; padding: 10px 16px; border-radius: 999px; border: none; background: #ff8cc6; color: #fff; font-size: 16px; cursor: pointer; }
+
+.final { display: none; font-size: 20px; margin-top: 20px; animation: fadeIn 1.2s ease forwards; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.heart { position: fixed; top: -10px; font-size: 20px; animation: fall 3s linear forwards; }
+
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } } </style>
+
+</head>
+<body>
+  <audio id="bell" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2d10a4c3c4.mp3" preload="auto"></audio>
+  <audio id="meow" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0620c1b9b6.mp3" preload="auto"></audio>  <div class="scene">
+    <div class="cats" id="path">
+      <div class="delivery" id="delivery">🐱📦</div>
+      <div>🐱🚪</div>
+    </div><button class="doorbell" id="ring">🔔 Ring the doorbell</button>
+
+<div class="note" id="note">
+  <p>Dear Pavlo 💌</p>
+  <p>Will you be my Valentine?</p>
+  <div class="choices">
+    <button onclick="celebrate()">Yes</button>
+    <button onclick="celebrate()">Yes 😌</button>
+    <button onclick="celebrate()">Of course 💕</button>
+  </div>
+</div>
+
+<div class="final" id="final">
+  <p><strong>Happy Valentine’s Day, Pavlo 💝</strong></p>
+  <p>I love you ❤️</p>
+  <p>Thank you for choosing yes.</p>
+  <p style="font-size:16px; margin-top:8px;">— forever yours 💞</p>
+</div>
+
+  </div><script>
+  const ringBtn = document.getElementById('ring');
+  const note = document.getElementById('note');
+  const finalMsg = document.getElementById('final');
+  const bell = document.getElementById('bell');
+  const meow = document.getElementById('meow');
+  const path = document.getElementById('path');
+
+  // Paw trail
+  for (let i = 0; i < 6; i++) {
+    const paw = document.createElement('div');
+    paw.className = 'paw';
+    paw.textContent = '🐾';
+    paw.style.left = 20 + i * 20 + 'px';
+    paw.style.bottom = '10px';
+    paw.style.animationDelay = i * 0.3 + 's';
+    path.appendChild(paw);
+  }
+
+  ringBtn.addEventListener('click', () => {
+    bell.play();
+    meow.play();
+    ringBtn.style.display = 'none';
+    note.style.display = 'block';
+  });
+
+  function celebrate() {
+    note.style.display = 'none';
+    finalMsg.style.display = 'block';
+
+    for (let i = 0; i < 50; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDelay = Math.random() + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+  }
+</script></body>
+</html>
